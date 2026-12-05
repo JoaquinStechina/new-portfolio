@@ -1,0 +1,17 @@
+# Despliegue en el VPS (/opt/portfolio).
+# El HTTPS lo pone el Caddy del proyecto biblia, que escucha en el 443 y
+# llega a este contenedor por la red biblia_internal con el nombre "portfolio".
+name: portfolio
+
+services:
+  portfolio:
+    build: .
+    image: portfolio:latest
+    restart: unless-stopped
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: biblia_internal
+    external: true
