@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import SideBar from "../../components/SideBar/SideBar";
+import TopBar from "@/components/TopBar/TopBar";
 
 const lilita = localFont({
   src: "./fonts/lilita-one-400-latin.woff2",
@@ -40,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lilita.variable} ${rubik.variable}`}>
       <body className="antialiased">
-        <SideBar />
+        <TopBar />
         {children}
       </body>
     </html>
