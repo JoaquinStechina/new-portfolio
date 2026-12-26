@@ -24,6 +24,50 @@
     "imageAlt": "Screenshot of Digital Booking, a hotel and lodging search"
   },
   {
+    "id": "lubricentro-victoria",
+    "name": "Lubricentro Victoria",
+    "link": "https://github.com/JoaquinStechina/lubricentro-victoria-frontend",
+    "demo": null,
+    "description": "Management system for an oil change shop. It covers the supplier catalog and offers, price list uploads with human review, stock, customers, sales, and ARCA electronic invoicing. Made with Next.js, React, TypeScript, and Tailwind.",
+    "summary": "Runs an oil change shop: suppliers, stock, sales, and invoicing.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind"
+    ],
+    "suits": [
+      "frontend",
+      "backend"
+    ],
+    "color": "#ff8a3c",
+    "foil": "bars",
+    "imageLink": "/ProjectImages/lubricentro-victoria.webp",
+    "imageAlt": "Supplier catalog search in Lubricentro Victoria"
+  },
+  {
+    "id": "stemma",
+    "name": "Stemma",
+    "link": "https://github.com/JoaquinStechina/Stemma",
+    "demo": null,
+    "description": "Unofficial companion for the game Citizen of Rome: Dynasty Ascendant. It adds a panel inside the game to edit your save as you play, plus banking, a matchmaker, and provincial governorships. Available in 6 languages. Made with JavaScript and Node.js.",
+    "summary": "A companion panel that lives inside a game about Roman dynasties.",
+    "technologies": [
+      "JavaScript",
+      "Node.js"
+    ],
+    "suits": [
+      "frontend",
+      "backend"
+    ],
+    "color": "#ff6f61",
+    "foil": "shards",
+    "imageLink": "/ProjectImages/stemma.webp",
+    "imageAlt": "Illustration of a Roman family tree with laurel portraits",
+    "illustration": true,
+    "imagePosition": "50% 0"
+  },
+  {
     "id": "evolucion-medica",
     "name": "Evolucion Medica",
     "link": null,
@@ -43,6 +87,26 @@
     "foil": "waves",
     "imageLink": "/ProjectImages/evolucion-medica.webp",
     "imageAlt": "Screenshot of a clinic page made with Evolucion Medica"
+  },
+  {
+    "id": "alura-store",
+    "name": "Alura Store Analysis",
+    "link": "https://github.com/JoaquinStechina/Challenge-Alura-Store",
+    "demo": null,
+    "description": "Exploratory analysis of sales, reviews, and shipping costs across four stores, to recommend which one the owner should sell. Developed under the Oracle Next Education program. Made with Python, Pandas, and Matplotlib.",
+    "summary": "Four stores, one to sell. The data picks which.",
+    "technologies": [
+      "Python",
+      "Pandas",
+      "Matplotlib"
+    ],
+    "suits": [
+      "backend"
+    ],
+    "color": "#8fe0c0",
+    "foil": "bars",
+    "imageLink": "/ProjectImages/alura-store.webp",
+    "imageAlt": "Bar chart of sales by category and store"
   },
   {
     "id": "compound-interest",
@@ -106,6 +170,27 @@
     "foil": "rays",
     "imageLink": "/ProjectImages/stock-management-app.webp",
     "imageAlt": "Screenshot of the stock management app",
+    "imagePosition": "50% 0"
+  },
+  {
+    "id": "aqitt-trainer",
+    "name": "AQITT Trainer",
+    "link": "https://github.com/JoaquinStechina/AQITT-Trainer",
+    "demo": null,
+    "description": "Single-player trainer for the game All Quiet in the Trenches. It adds an in-game menu with cheats, game values, and per-soldier attribute editing, without modifying any game file. Available in 6 languages, on Windows and Linux. Made with C#.",
+    "summary": "An in-game menu for All Quiet in the Trenches, in 6 languages.",
+    "technologies": [
+      "C#",
+      "Unity"
+    ],
+    "suits": [
+      "backend"
+    ],
+    "color": "#dcc78c",
+    "foil": "waves",
+    "imageLink": "/ProjectImages/aqitt-trainer.webp",
+    "imageAlt": "Illustration of a trench system seen from above",
+    "illustration": true,
     "imagePosition": "50% 0"
   },
   {
