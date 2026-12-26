@@ -1,6 +1,10 @@
 import {
   Angular,
   CSS,
+  Docker,
+  Express,
+  Figma,
+  GithubActions,
   Hibernate,
   HTMLIcon,
   Java,
@@ -8,9 +12,15 @@ import {
   MySQL,
   NextJS,
   NodeJS,
+  PostgreSQL,
+  Python,
   React,
+  SAP,
   Spring,
+  Tailwind,
+  TanStackQuery,
   Typescript,
+  Vitest,
 } from "@/components/Icons";
 import SuitMark, { SUIT_NAMES } from "@/components/Suits/SuitMark";
 import type { Suit } from "@/src/types/ProjectProps";
@@ -36,13 +46,19 @@ const skills: Skill[] = [
     suit: "backend",
     color: "text-backend",
     content:
-      "Worked with Java, Spring, and Hibernate creating APIs for different digital products.",
+      "Building APIs with Node.js, Express, Java, and Spring, and connecting them to SAP, WhatsApp, and industrial equipment. Shipped with Docker.",
     tools: [
       { name: "Java", href: "https://www.java.com/en/", Icon: Java },
       { name: "Spring Boot", href: "https://spring.io/projects/spring-boot", Icon: Spring },
       { name: "Hibernate", href: "https://hibernate.org/orm/", Icon: Hibernate },
-      { name: "MySQL", href: "https://www.mysql.com/", Icon: MySQL, color: "#9cc4dc", colorTwo: "#4fb3cc" },
       { name: "NodeJS", href: "https://nodejs.org/en", Icon: NodeJS },
+      { name: "Express", href: "https://expressjs.com/", Icon: Express },
+      { name: "Python", href: "https://www.python.org/", Icon: Python },
+      { name: "MySQL", href: "https://www.mysql.com/", Icon: MySQL, color: "#9cc4dc", colorTwo: "#4fb3cc" },
+      { name: "PostgreSQL", href: "https://www.postgresql.org/", Icon: PostgreSQL, color: "#7c9cf0" },
+      { name: "SAP APIs", href: "https://developers.sap.com/", Icon: SAP },
+      { name: "Docker", href: "https://www.docker.com/", Icon: Docker },
+      { name: "GitHub Actions", href: "https://github.com/features/actions", Icon: GithubActions },
     ],
   },
   {
@@ -65,6 +81,8 @@ const skills: Skill[] = [
         Icon: Javascript,
       },
       { name: "HTML5", href: "https://html.spec.whatwg.org/", Icon: HTMLIcon },
+      { name: "TanStack Query", href: "https://tanstack.com/query", Icon: TanStackQuery },
+      { name: "Vitest", href: "https://vitest.dev/", Icon: Vitest, color: "#8bc34a" },
     ],
   },
   {
@@ -74,6 +92,8 @@ const skills: Skill[] = [
       "Skilled in creating and designing high-end visuals and animations with CSS3 and Tailwind.",
     tools: [
       { name: "CSS3", href: "https://w3.org/TR/CSS/#css", Icon: CSS, color: "#4aa8ee" },
+      { name: "Tailwind CSS", href: "https://tailwindcss.com/", Icon: Tailwind },
+      { name: "Figma", href: "https://www.figma.com/", Icon: Figma },
     ],
   },
 ];
