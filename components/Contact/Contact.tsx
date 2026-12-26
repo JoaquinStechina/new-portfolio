@@ -44,7 +44,7 @@ const Contact: React.FC = () => {
       id: "contactInfo-2",
       icon: <Whatsapp size={20} color="white" />,
       text: "+54 9 3482-204125",
-      href: "https://wa.me/+543482204125",
+      href: "https://wa.me/5493482204125",
     },
   ];
 

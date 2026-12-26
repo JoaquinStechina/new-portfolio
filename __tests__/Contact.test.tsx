@@ -30,7 +30,7 @@ describe("Contact", () => {
     );
     expect(screen.getByRole("link", { name: /\+54 9 3482-204125/i })).toHaveAttribute(
       "href",
-      "https://wa.me/+543482204125"
+      "https://wa.me/5493482204125"
     );
   });
 
