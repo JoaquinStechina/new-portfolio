@@ -8,7 +8,7 @@
   },
   {
     "id": "project-2",
-    "name": "Stock Managment App",
+    "name": "Stock Management App",
     "link": null,
     "description": "Repository for the Retamozo Provisioning management system. It allows control of stock through barcode and also it keeps clients tabs. Made with Next.js, Tailwind, Java, and Spring.",
     "imageLink": "/ProjectImages/stock-management-app.webp"
