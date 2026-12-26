@@ -11,119 +11,117 @@ import {
   React,
   Spring,
   Typescript,
-  Database,
 } from "@/components/Icons";
+import SuitMark, { SUIT_NAMES } from "@/components/Suits/SuitMark";
+import type { Suit } from "@/src/types/ProjectProps";
+import type { SVGProps } from "@/src/types/SVGProps";
 
-import LogoLoop from "../LogoLoop";
-import SkillCard, { SkillCardContent } from "./SkillCard";
+interface Tech {
+  name: string;
+  href: string;
+  Icon: React.ComponentType<SVGProps>;
+  color?: string;
+  colorTwo?: string;
+}
 
-const techLogos = [
-  {
-    node: <NextJS color="white" />,
-    title: "Next.js",
-    href: "https://nextjs.org/",
-  },
-  { node: <React />, title: "React", href: "https://react.dev" },
-  { node: <Angular />, title: "Angular", href: "https://angular.dev/" },
-  { node: <HTMLIcon />, title: "HTML5", href: "https://html.spec.whatwg.org/" },
-  {
-    node: <CSS color="#1172B8" />,
-    title: "CSS3",
-    href: "https://w3.org/TR/CSS/#css",
-  },
-  {
-    node: <Javascript />,
-    title: "Javascript",
-    href: "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
-  },
-  {
-    node: <Typescript />,
-    title: "Typescript",
-    href: "https://www.typescriptlang.org/",
-  },
-  { node: <Java />, title: "Java", href: "https://www.java.com/en/" },
-  {
-    node: <Spring />,
-    title: "Spring Boot",
-    href: "https://spring.io/projects/spring-boot",
-  },
-  {
-    node: <Hibernate />,
-    title: "Hibernate",
-    href: "https://hibernate.org/orm/",
-  },
-  { node: <MySQL />, title: "MySQL", href: "https://www.mysql.com/" },
-  { node: <NodeJS />, title: "NodeJS", href: "https://nodejs.org/en" },
-];
+interface Skill {
+  suit: Suit;
+  color: string;
+  content: string;
+  tools: Tech[];
+}
 
-type Title = "Frontend" | "Backend" | "Design";
-
-const iconMap: Record<Title, React.ComponentType> = {
-  Frontend: React,
-  Backend: Database,
-  Design: CSS,
-};
-
-const skillArray: SkillCardContent[] = [
+const skills: Skill[] = [
   {
-    title: "Backend",
-    color: "bg-red-500/80",
-    icon: iconMap.Backend,
+    suit: "backend",
+    color: "text-backend",
     content:
       "Worked with Java, Spring, and Hibernate creating APIs for different digital products.",
+    tools: [
+      { name: "Java", href: "https://www.java.com/en/", Icon: Java },
+      { name: "Spring Boot", href: "https://spring.io/projects/spring-boot", Icon: Spring },
+      { name: "Hibernate", href: "https://hibernate.org/orm/", Icon: Hibernate },
+      { name: "MySQL", href: "https://www.mysql.com/", Icon: MySQL, color: "#9cc4dc", colorTwo: "#4fb3cc" },
+      { name: "NodeJS", href: "https://nodejs.org/en", Icon: NodeJS },
+    ],
   },
   {
-    title: "Frontend",
-    color: "bg-blue-500/80",
-    icon: iconMap.Frontend,
+    suit: "frontend",
+    color: "text-frontend",
     content:
       "Passionate about UI/UX. Over 3 years of development experience in HTML, CSS, JS, React and NextJS frameworks.",
+    tools: [
+      { name: "React", href: "https://react.dev", Icon: React },
+      { name: "Next.js", href: "https://nextjs.org/", Icon: NextJS, color: "#ffffff" },
+      { name: "Angular", href: "https://angular.dev/", Icon: Angular },
+      {
+        name: "TypeScript",
+        href: "https://www.typescriptlang.org/",
+        Icon: Typescript,
+      },
+      {
+        name: "JavaScript",
+        href: "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
+        Icon: Javascript,
+      },
+      { name: "HTML5", href: "https://html.spec.whatwg.org/", Icon: HTMLIcon },
+    ],
   },
   {
-    title: "Design",
-    color: "bg-yellow-500/80",
-    icon: iconMap.Design,
+    suit: "design",
+    color: "text-design",
     content:
       "Skilled in creating and designing high-end visuals and animations with CSS3 and Tailwind.",
+    tools: [
+      { name: "CSS3", href: "https://w3.org/TR/CSS/#css", Icon: CSS, color: "#4aa8ee" },
+    ],
   },
 ];
 
 const Skills: React.FC = () => {
-  const lastIndex = skillArray.length - 1;
-  
   return (
-    <div
-      id="skills"
-      className="flex flex-col justify-center items-center max-lg:w-3/4 md:h-screen"
-    >
-      <h1 className="text-4xl mb-8">My Expertise</h1>
-      <div className="flex justify-center w-full mb-8 max-md:flex-col max-md:items-center">
-        {skillArray.map((skill, i) => {
-          return (
-            <SkillCard
-              key={"skillID" + i}
-              index={i}
-              lastIndex={lastIndex}
-              skill={skill}
-            />
-          );
-        })}
+    <section id="skills" className="mx-auto max-w-[84rem] px-5 pb-32 sm:px-10 sm:pb-44">
+      <h2 className="text-[clamp(2.25rem,4.5vw,3.75rem)]">My Expertise</h2>
+      <p className="mt-3 max-w-[46ch] text-lg text-muted-foreground">
+        Every card carries one or more of these three marks.
+      </p>
+
+      <div className="mt-14 space-y-20 sm:mt-20 sm:space-y-28">
+        {skills.map(({ suit, color, content, tools }) => (
+          <div
+            key={suit}
+            className="grid gap-x-12 gap-y-6 lg:grid-cols-2 lg:items-center"
+          >
+            <h3
+              className={`${color} flex items-center gap-[0.22em] text-[clamp(3rem,12vw,6rem)] sm:text-[min(6.6vw,6rem)] leading-[0.9]`}
+            >
+              <SuitMark suit={suit} className="size-[0.8em] shrink-0" />
+              {SUIT_NAMES[suit]}
+            </h3>
+            <div>
+              <p className="max-w-[44ch] text-lg text-pretty sm:text-xl sm:leading-relaxed">
+                {content}
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-2.5">
+                {tools.map(({ name, href, Icon, ...tint }) => (
+                  <li key={name}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-12 items-center gap-2.5 rounded-xl bg-felt py-2 pr-4 pl-3 font-medium transition-colors hover:bg-felt-raised"
+                    >
+                      <Icon width={26} height={26} {...tint} />
+                      {name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
       </div>
-      <div className="w-full max-w-[600px]">
-        <LogoLoop
-          logos={techLogos}
-          speed={40}
-          direction="left"
-          logoHeight={48}
-          gap={20}
-          hoverSpeed={0}
-          scaleOnHover
-          fadeOut
-          fadeOutColor="var(--secondary)"
-          ariaLabel="Technology partners"
-        />
-      </div>
-    </div>
+    </section>
   );
 };
 export default Skills;
