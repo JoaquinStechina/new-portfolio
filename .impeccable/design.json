@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T00:18:39Z",
+  "title": "Design System: Joaquín Stechina, portfolio",
+  "extensions": {
+    "colorMeta": {
+      "table": {
+        "role": "neutral",
+        "displayName": "Table",
+        "canonical": "oklch(0.142 0.018 8)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 8)",
+          "oklch(0.27 0.013 8)",
+          "oklch(0.39 0.016 8)",
+          "oklch(0.51 0.018 8)",
+          "oklch(0.63 0.018 8)",
+          "oklch(0.75 0.015 8)",
+          "oklch(0.86 0.01 8)",
+          "oklch(0.95 0.004 8)"
+        ]
+      },
+      "felt": {
+        "role": "neutral",
+        "displayName": "Felt",
+        "canonical": "oklch(0.2 0.034 8)",
+        "tonalRamp": [
+          "oklch(0.15 0.015 8)",
+          "oklch(0.27 0.024 8)",
+          "oklch(0.39 0.031 8)",
+          "oklch(0.51 0.034 8)",
+          "oklch(0.63 0.034 8)",
+          "oklch(0.75 0.029 8)",
+          "oklch(0.86 0.019 8)",
+          "oklch(0.95 0.009 8)"
+        ]
+      },
+      "felt-raised": {
+        "role": "neutral",
+        "displayName": "Raised felt",
+        "canonical": "oklch(0.265 0.05 8)",
+        "tonalRamp": [
+          "oklch(0.15 0.023 8)",
+          "oklch(0.27 0.035 8)",
+          "oklch(0.39 0.045 8)",
+          "oklch(0.51 0.05 8)",
+          "oklch(0.63 0.05 8)",
+          "oklch(0.75 0.043 8)",
+          "oklch(0.86 0.028 8)",
+          "oklch(0.95 0.013 8)"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "oklch(0.935 0.036 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.016 75)",
+          "oklch(0.27 0.025 75)",
+          "oklch(0.39 0.032 75)",
+          "oklch(0.51 0.036 75)",
+          "oklch(0.63 0.036 75)",
+          "oklch(0.75 0.031 75)",
+          "oklch(0.86 0.02 75)",
+          "oklch(0.95 0.009 75)"
+        ]
+      },
+      "cream-muted": {
+        "role": "neutral",
+        "displayName": "Muted cream",
+        "canonical": "oklch(0.77 0.036 60)",
+        "tonalRamp": [
+          "oklch(0.15 0.016 60)",
+          "oklch(0.27 0.025 60)",
+          "oklch(0.39 0.032 60)",
+          "oklch(0.51 0.036 60)",
+          "oklch(0.63 0.036 60)",
+          "oklch(0.75 0.031 60)",
+          "oklch(0.86 0.02 60)",
+          "oklch(0.95 0.009 60)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.175 0.04 5)",
+        "tonalRamp": [
+          "oklch(0.15 0.018 5)",
+          "oklch(0.27 0.028 5)",
+          "oklch(0.39 0.036 5)",
+          "oklch(0.51 0.04 5)",
+          "oklch(0.63 0.04 5)",
+          "oklch(0.75 0.034 5)",
+          "oklch(0.86 0.022 5)",
+          "oklch(0.95 0.01 5)"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink, hover",
+        "canonical": "oklch(0.29 0.07 5)",
+        "tonalRamp": [
+          "oklch(0.15 0.032 5)",
+          "oklch(0.27 0.049 5)",
+          "oklch(0.39 0.063 5)",
+          "oklch(0.51 0.07 5)",
+          "oklch(0.63 0.07 5)",
+          "oklch(0.75 0.06 5)",
+          "oklch(0.86 0.039 5)",
+          "oklch(0.95 0.018 5)"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Amber",
+        "canonical": "oklch(0.82 0.155 76)",
+        "tonalRamp": [
+          "oklch(0.15 0.07 76)",
+          "oklch(0.27 0.108 76)",
+          "oklch(0.39 0.14 76)",
+          "oklch(0.51 0.155 76)",
+          "oklch(0.63 0.155 76)",
+          "oklch(0.75 0.132 76)",
+          "oklch(0.86 0.085 76)",
+          "oklch(0.95 0.039 76)"
+        ]
+      },
+      "amber-hover": {
+        "role": "primary",
+        "displayName": "Amber, hover",
+        "canonical": "oklch(0.88 0.14 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.063 80)",
+          "oklch(0.27 0.098 80)",
+          "oklch(0.39 0.126 80)",
+          "oklch(0.51 0.14 80)",
+          "oklch(0.63 0.14 80)",
+          "oklch(0.75 0.119 80)",
+          "oklch(0.86 0.077 80)",
+          "oklch(0.95 0.035 80)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Pale cream field",
+        "canonical": "oklch(0.955 0.04 82)",
+        "tonalRamp": [
+          "oklch(0.15 0.018 82)",
+          "oklch(0.27 0.028 82)",
+          "oklch(0.39 0.036 82)",
+          "oklch(0.51 0.04 82)",
+          "oklch(0.63 0.04 82)",
+          "oklch(0.75 0.034 82)",
+          "oklch(0.86 0.022 82)",
+          "oklch(0.95 0.01 82)"
+        ]
+      },
+      "field-hint": {
+        "role": "neutral",
+        "displayName": "Hint",
+        "canonical": "oklch(0.44 0.05 40)",
+        "tonalRamp": [
+          "oklch(0.15 0.023 40)",
+          "oklch(0.27 0.035 40)",
+          "oklch(0.39 0.045 40)",
+          "oklch(0.51 0.05 40)",
+          "oklch(0.63 0.05 40)",
+          "oklch(0.75 0.043 40)",
+          "oklch(0.86 0.028 40)",
+          "oklch(0.95 0.013 40)"
+        ]
+      },
+      "error-on-card": {
+        "role": "tertiary",
+        "displayName": "Error red",
+        "canonical": "oklch(0.4 0.17 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.077 27)",
+          "oklch(0.27 0.119 27)",
+          "oklch(0.39 0.153 27)",
+          "oklch(0.51 0.17 27)",
+          "oklch(0.63 0.17 27)",
+          "oklch(0.75 0.145 27)",
+          "oklch(0.86 0.094 27)",
+          "oklch(0.95 0.043 27)"
+        ]
+      },
+      "felt-hover": {
+        "role": "neutral",
+        "displayName": "Felt, arrow hover",
+        "canonical": "oklch(0.34 0.07 8)",
+        "tonalRamp": [
+          "oklch(0.15 0.032 8)",
+          "oklch(0.27 0.049 8)",
+          "oklch(0.39 0.063 8)",
+          "oklch(0.51 0.07 8)",
+          "oklch(0.63 0.07 8)",
+          "oklch(0.75 0.06 8)",
+          "oklch(0.86 0.039 8)",
+          "oklch(0.95 0.018 8)"
+        ]
+      },
+      "suit-frontend": {
+        "role": "secondary",
+        "displayName": "Frontend blue",
+        "canonical": "oklch(0.76 0.12 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.054 258)",
+          "oklch(0.27 0.084 258)",
+          "oklch(0.39 0.108 258)",
+          "oklch(0.51 0.12 258)",
+          "oklch(0.63 0.12 258)",
+          "oklch(0.75 0.102 258)",
+          "oklch(0.86 0.066 258)",
+          "oklch(0.95 0.03 258)"
+        ]
+      },
+      "suit-backend": {
+        "role": "secondary",
+        "displayName": "Backend coral",
+        "canonical": "oklch(0.73 0.165 32)",
+        "tonalRamp": [
+          "oklch(0.15 0.074 32)",
+          "oklch(0.27 0.115 32)",
+          "oklch(0.39 0.149 32)",
+          "oklch(0.51 0.165 32)",
+          "oklch(0.63 0.165 32)",
+          "oklch(0.75 0.14 32)",
+          "oklch(0.86 0.091 32)",
+          "oklch(0.95 0.041 32)"
+        ]
+      },
+      "suit-design": {
+        "role": "secondary",
+        "displayName": "Design lime",
+        "canonical": "oklch(0.86 0.15 122)",
+        "tonalRamp": [
+          "oklch(0.15 0.068 122)",
+          "oklch(0.27 0.105 122)",
+          "oklch(0.39 0.135 122)",
+          "oklch(0.51 0.15 122)",
+          "oklch(0.63 0.15 122)",
+          "oklch(0.75 0.128 122)",
+          "oklch(0.86 0.083 122)",
+          "oklch(0.95 0.037 122)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Company names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, links, and chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "job-card-stack",
+        "value": "0 -10px 22px -8px oklch(0.05 0.02 8 / 65%)",
+        "purpose": "Each job card shades the one it covers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Cards moving into place, 620ms."
+      },
+      {
+        "name": "card-turn",
+        "value": "680ms cubic-bezier(0.3, 0.9, 0.3, 1)",
+        "purpose": "Turning a card over."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Asks the visitor to write. Always in the top bar.",
+      "html": "<a class=\"ds-btn\" href=\"#contact\">Send me a message</a>",
+      "css": ".ds-btn{font:500 1rem Rubik,sans-serif;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;height:2.75rem;padding:0 1.25rem;border-radius:.75rem;background:var(--primary);color:var(--ink);text-decoration:none;transition:background-color 160ms}.ds-btn:hover{background:oklch(.88 .14 80)}.ds-btn:focus-visible{outline:3px solid var(--primary);outline-offset:3px}"
+    },
+    {
+      "name": "Button on a card",
+      "kind": "button",
+      "refersTo": "button-on-card",
+      "description": "Turns a project card over and sends the contact form.",
+      "html": "<button class=\"ds-card-btn\">Turn over</button>",
+      "css": ".ds-card-btn{font:500 1rem Rubik,sans-serif;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;height:2.75rem;padding:0 1.05rem 0 .9rem;border-radius:.625rem;background:var(--ink);color:var(--foreground);font-size:.9375rem;transition:background-color 160ms}.ds-card-btn:hover{background:oklch(.29 .07 5)}.ds-card-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Arrow button",
+      "kind": "button",
+      "refersTo": "chip-hover",
+      "description": "Steps through the hand.",
+      "html": "<button class=\"ds-step\" aria-label=\"Previous project\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 19-7-7 7-7M19 12H5\"/></svg></button>",
+      "css": ".ds-step{font:500 1rem Rubik,sans-serif;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;justify-content:center;width:2.75rem;height:2.75rem;border-radius:.75rem;background:var(--felt-raised);color:var(--foreground)}.ds-step:hover{background:oklch(.34 .07 8)}.ds-step:focus-visible{outline:3px solid var(--primary);outline-offset:3px}"
+    },
+    {
+      "name": "Tool chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A tool, linked to its site.",
+      "html": "<a class=\"ds-chip\" href=\"https://react.dev\">React</a>",
+      "css": ".ds-chip{font:500 1rem Rubik,sans-serif;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.5rem 1rem .5rem .75rem;border-radius:.75rem;background:var(--felt);color:var(--foreground);text-decoration:none;transition:background-color 160ms}.ds-chip:hover{background:var(--felt-raised)}.ds-chip:focus-visible{outline:3px solid var(--primary);outline-offset:3px}"
+    },
+    {
+      "name": "Field on the contact card",
+      "kind": "input",
+      "refersTo": "input-on-card",
+      "description": "Contact form field.",
+      "html": "<label class=\"ds-field\">Name<input placeholder=\"Your name here\"></label>",
+      "css": ".ds-field{display:grid;gap:.5rem;padding:1.5rem;border-radius:1.5rem;background:var(--primary);color:var(--ink);font:700 1.0625rem Rubik,sans-serif}.ds-field input{min-height:3.25rem;padding:.75rem 1rem;border:2px solid transparent;border-radius:.75rem;background:oklch(.955 .04 82);color:var(--ink);font:400 1.0625rem Rubik,sans-serif}.ds-field input:focus-visible{border-color:var(--ink);outline:none}"
+    },
+    {
+      "name": "Project card",
+      "kind": "card",
+      "description": "The signature piece: bright stock, ink text, one still sheen. The live foil is WebGL.",
+      "html": "<article class=\"ds-card\"><h3>Stemma</h3><div class=\"ds-art\"></div><b>JavaScript, Node.js</b><p>A companion panel that lives inside a game about Roman dynasties.</p></article>",
+      "css": ".ds-card{width:260px;height:377px;box-sizing:border-box;padding:11px;border-radius:13px;background:linear-gradient(112deg,transparent 18%,oklch(.95 .16 105/.35) 40%,oklch(.78 .16 255/.35) 60%,transparent 74%),#ff6f61;color:var(--ink);font:500 15px/1.38 Rubik,sans-serif}.ds-card h3{margin:0 0 8px;font:400 23px/1 'Lilita One',sans-serif}.ds-art{aspect-ratio:10/7;margin-bottom:9px;border-radius:6px;background:var(--ink)}.ds-card p{margin:4px 0 0}"
+    },
+    {
+      "name": "Section link",
+      "kind": "nav",
+      "description": "Link in the top bar.",
+      "html": "<a class=\"ds-nav\" href=\"#projects\">Projects</a>",
+      "css": ".ds-nav{font:500 1rem Rubik,sans-serif;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;height:2.75rem;padding:0 .75rem;border-radius:.75rem;color:var(--foreground);text-decoration:none}.ds-nav:hover{background:var(--felt-raised)}.ds-nav:focus-visible{outline:3px solid var(--primary);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The hand you were dealt",
+    "overview": "The page is a dark card table. Projects are foil trading cards held in a fan: you flick through them, tilt the front one to catch the light, and turn it over to read the back. The rest of the page keeps playing the same game. Skills are the suits printed on the cards, the work history is a solitaire cascade, and the contact form is the last card.\n\nThe table stays quiet so the cards can be loud. Everything that is not a card is near-black, cream, or amber.",
+    "keyCharacteristics": [
+      "Near-black ground with a trace of wine, never pure black",
+      "Flat, saturated card stock with dark ink printed on it",
+      "One heavy, rounded display face for names and headings",
+      "Real light: a WebGL foil that answers to the pointer",
+      "Things are dealt, turned, and settled; nothing fades in on scroll"
+    ],
+    "rules": [
+      {
+        "name": "The Quiet Table Rule",
+        "body": "Colour belongs to cards. A new element that lies on the table is felt, cream, or amber.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink on Stock Rule",
+        "body": "Project card stock is light or mid-toned, and its text is always ink. If ink is hard to read on a colour, change the colour.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** give a new project its own stock colour, foil, and suits in `projects.json`.",
+      "**Do** keep the contact button in the bar at every width.",
+      "**Do** settle movement with `cubic-bezier(0.16, 1, 0.3, 1)` in roughly 600ms.",
+      "**Do** give every movement a still version for `prefers-reduced-motion`.",
+      "**Do** stop animation when it leaves the screen."
+    ],
+    "donts": [
+      "**Don't** lighten the ground. The page stays near-black.",
+      "**Don't** spread foil beyond the project cards and the contact card.",
+      "**Don't** fade sections in on scroll. Content is there from the first frame.",
+      "**Don't** put amber on something that is not an action, the rotating text, or the contact card."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "e6d14c091607cf0faf526da337451fabc26f039ed2a401c5840a3dfa8fef5528"
+  }
+}
