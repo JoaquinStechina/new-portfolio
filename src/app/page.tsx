@@ -6,10 +6,10 @@ import Contact from "@/components/Contact/Contact";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center">
+    <main>
       <MainTitle />
-      <Skills />
       <Projects />
+      <Skills />
       <Experiences />
       <Contact />
     </main>
