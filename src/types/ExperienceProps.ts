@@ -22,5 +22,6 @@ export interface ExperienceAccordionItemProps {
     height?: number;
     size?: number;
   }>;
-  rounded?: string;
+  /** Card colour, dark enough for light text. */
+  stock: string;
 }
