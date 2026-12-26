@@ -48,7 +48,7 @@
     "id": "compound-interest",
     "name": "Compound Interest Rate Calculator",
     "link": "https://github.com/JoaquinStechina/compound-interest-rate-calculator",
-    "demo": null,
+    "demo": "https://joaquin-stechina-compound-interestcalculator.vercel.app",
     "description": "Small web app for calculating the compound interest rate gained for a predetermined set of time. Made with Next.js, Tailwind, and TypeScript",
     "summary": "Works out the interest gained over a set amount of time.",
     "technologies": [
@@ -132,7 +132,7 @@
     "id": "secret-friend",
     "name": "Secret Friend",
     "link": "https://github.com/JoaquinStechina/Challenge-Amigo-Secreto-Alura",
-    "demo": null,
+    "demo": "https://joaquinstechina.github.io/Challenge-Amigo-Secreto-Alura/",
     "description": "A simple application developed under the Oracle Next Education program, for organizing secret friend draws among friends. Made with just HTML, CSS, and JavaScript",
     "summary": "Runs secret friend draws among friends.",
     "technologies": [
