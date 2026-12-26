@@ -1,9 +1,27 @@
-@keyframes fade-in {
-  to {
-    opacity: 1;
+.main-title {
+  font-size: min(7.7vw, 13svh, 8rem);
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+@media (max-width: 40rem) {
+  .main-title {
+    font-size: min(15.4vw, 11svh);
+    line-height: 0.95;
   }
 }
 
+/* The name drops onto the table once; it is readable from the first frame */
+@keyframes fade-in {
+  from {
+    transform: translateY(-0.75rem);
+  }
+}
 .animate-fade-in {
-  animation: fade-in 1s ease forwards;
+  animation: fade-in 700ms var(--ease-settle);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
 }
