@@ -102,10 +102,6 @@ const Contact: React.FC = () => {
         email: "",
         message: "",
       });
-
-      setTimeout(() => {
-        setStatus({ type: null, message: "" });
-      }, 5000);
     } catch (error) {
       let errorMessage = "There was an error sending the message. Try again.";
 
@@ -121,10 +117,6 @@ const Contact: React.FC = () => {
         type: "error",
         message: errorMessage,
       });
-
-      setTimeout(() => {
-        setStatus({ type: null, message: "" });
-      }, 5000);
     } finally {
       setLoading(false);
     }
