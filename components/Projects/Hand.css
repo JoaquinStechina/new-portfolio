@@ -1,0 +1,457 @@
+@property --drag {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* The hand: cards pivot on one far point below the screen */
+.hand {
+  --cw: clamp(min(76vw, 264px), min(76vw, 41svh, (100svh - 20rem) / 1.45), 440px);
+  --pivot: calc(var(--cw) * 3.9);
+  --u: calc(var(--cw) / 100);
+}
+.hand-cards {
+  position: relative;
+  height: calc(var(--cw) * 1.45);
+  list-style: none;
+  rotate: var(--drag, 0deg);
+  transform-origin: 50% var(--pivot);
+  transition: rotate 620ms var(--ease-settle);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.hand-cards[data-dragging] {
+  cursor: grabbing;
+  transition: none;
+}
+.hand-slot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.45);
+  margin-left: calc(var(--cw) / -2);
+  transform-origin: 50% var(--pivot);
+  rotate: var(--angle);
+  transition:
+    rotate 620ms var(--ease-settle),
+    opacity 200ms linear,
+    visibility 200ms;
+}
+.hand-slot[data-away] {
+  opacity: 0;
+  visibility: hidden;
+}
+.hand-cards:not([data-dealt], [data-spread]) .hand-slot {
+  animation: deal 900ms calc(var(--away) * 55ms) backwards var(--ease-settle);
+}
+/* Starts half open, so every card shows from the first frame */
+@keyframes deal {
+  from {
+    rotate: calc(var(--angle) * 0.55);
+  }
+}
+/* Resting cards are drawn smaller than their slot: only what shows can be hit */
+.hand-slot[data-side] {
+  pointer-events: none;
+}
+.hand-pick {
+  position: absolute;
+  inset: 14% 11.5% 9%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .hand-slot:has(.hand-pick:hover) .card[inert] {
+    transform: translateY(9.5%) scale(0.79);
+    transition-duration: 260ms;
+  }
+}
+
+/* Cards on the right show their outer edge, so their text moves there */
+.hand-slot[data-side="right"] .card-head {
+  flex-direction: row-reverse;
+}
+.hand-slot[data-side="right"] :is(.card-name, .card-tech, .card-summary) {
+  text-align: right;
+}
+.hand-slot[data-side="left"] .card-art-note {
+  right: auto;
+  left: calc(var(--u) * 2);
+}
+.hand-slot[data-side] .card-button {
+  opacity: 0;
+}
+
+/* One card */
+.card {
+  height: 100%;
+  perspective: 1100px;
+  transform-origin: 50% 0;
+  transition: transform 620ms var(--ease-settle);
+}
+.hand-slot:not([data-active]) .card[inert] {
+  transform: translateY(14%) scale(0.77);
+}
+.card:not([inert]) {
+  cursor: pointer;
+}
+.card-tilt,
+.card-turn {
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.card-tilt {
+  transform: rotateY(calc(var(--tilt-x, 0) * 15deg)) rotateX(calc(var(--tilt-y, 0) * -11deg));
+}
+.card-turn {
+  position: relative;
+  transition: transform 680ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.card[data-flipped] .card-turn {
+  transform: rotateY(180deg);
+}
+.card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 5);
+  padding: calc(var(--u) * 4.4);
+  background: var(--stock);
+  color: var(--ink);
+  backface-visibility: hidden;
+  isolation: isolate;
+}
+.card-tilt::before {
+  content: "";
+  position: absolute;
+  inset: 4% 3% -1%;
+  border-radius: calc(var(--u) * 6);
+  background: oklch(0.05 0.02 8 / 85%);
+  filter: blur(calc(var(--u) * 5));
+  transform: translateZ(-40px) translateY(5%);
+}
+
+/* Front */
+.card-front {
+  display: flex;
+  flex-direction: column;
+}
+.card-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: calc(var(--u) * 11);
+  padding-bottom: calc(var(--u) * 2.4);
+}
+.card-name {
+  font-size: calc(var(--u) * 9);
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+.card-name[data-long] {
+  font-size: calc(var(--u) * 7);
+}
+.card-suits {
+  display: flex;
+  flex: none;
+  gap: calc(var(--u) * 1.4);
+}
+.card-suits svg {
+  width: calc(var(--u) * 6.2);
+  height: calc(var(--u) * 6.2);
+}
+.card-art {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  aspect-ratio: 10 / 7.5;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 2.2);
+  background: var(--ink);
+}
+.card-art img {
+  object-fit: cover;
+  object-position: 0 0;
+}
+.card-art-note {
+  position: absolute;
+  right: calc(var(--u) * 2);
+  bottom: calc(var(--u) * 2);
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--ink);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.card-tech,
+.card-summary,
+.card-button {
+  position: relative;
+  z-index: 2;
+  flex: none;
+}
+.card-tech {
+  margin-top: calc(var(--u) * 3.4);
+  font-size: max(0.875rem, calc(var(--u) * 4.5));
+  font-weight: 700;
+  line-height: 1.3;
+}
+.card-summary {
+  margin-top: calc(var(--u) * 1.4);
+  font-size: max(0.9375rem, calc(var(--u) * 5.2));
+  font-weight: 500;
+  padding-bottom: calc(var(--u) * 2.4);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+.card-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0 1.05rem 0 0.9rem;
+  translate: 0 calc(var(--u) * 0.6);
+  border-radius: 0.625rem;
+  background: var(--ink);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    opacity 200ms;
+}
+.card-button:hover {
+  background: oklch(0.29 0.07 5);
+}
+.card-button svg,
+.card-links svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.card-front :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Foil: a still print on every card, the live sheet on the one in play, and a
+   plain sheen when there is no WebGL */
+.card-foil,
+.foil-still,
+.foil-sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.card-foil {
+  background: linear-gradient(
+    112deg,
+    oklch(0.8 0.2 350 / 0%) 18%,
+    oklch(0.82 0.18 350 / 55%) 30%,
+    oklch(0.95 0.16 105 / 50%) 40%,
+    oklch(0.9 0.16 170 / 55%) 50%,
+    oklch(0.78 0.16 255 / 55%) 60%,
+    oklch(0.8 0.2 350 / 0%) 74%
+  );
+  mix-blend-mode: soft-light;
+}
+.card-foil:has(canvas) {
+  background: none;
+  mix-blend-mode: hard-light;
+}
+.card-foil:has(.foil-sheet) .foil-still {
+  display: none;
+}
+
+/* Back */
+.card-back {
+  transform: rotateY(180deg);
+}
+.card-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(var(--u) * 5);
+  overflow-y: auto;
+  border-radius: calc(var(--u) * 2.4);
+  background: var(--ink);
+  color: var(--foreground);
+}
+.card-panel .card-name {
+  color: var(--stock);
+}
+.card-description {
+  margin: calc(var(--u) * 3) 0 calc(var(--u) * 4);
+  font-size: max(0.9375rem, calc(var(--u) * 4.3));
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.card-links {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: auto;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.card-links p {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.card-links a,
+.card-links button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.55rem;
+  min-height: 2.5rem;
+  color: var(--stock);
+  cursor: pointer;
+}
+.card-links a:hover,
+.card-links button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Controls */
+.hand-controls {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  width: fit-content;
+  margin: 1.25rem auto 0;
+}
+.hand-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hand-steps p {
+  min-width: 4.25rem;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.hand-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms;
+}
+.hand-steps button {
+  width: 2.75rem;
+  background: var(--felt-raised);
+}
+.hand-steps button:hover {
+  background: oklch(0.34 0.07 8);
+}
+.hand-spread {
+  padding: 0 1rem;
+  white-space: nowrap;
+}
+.hand-spread:hover {
+  background: var(--felt-raised);
+}
+.hand-controls svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Laid out on the table */
+.hand:has([data-spread]) {
+  --cw: clamp(262px, 21vw, 312px);
+}
+.hand-cards[data-spread] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--cw));
+  justify-content: center;
+  gap: 1.75rem;
+  height: auto;
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  cursor: default;
+  touch-action: auto;
+}
+.hand-cards[data-spread] .hand-slot {
+  position: static;
+  margin: 0;
+  rotate: none;
+  transition: none;
+}
+.hand-cards[data-spread] .card {
+  transition: none;
+}
+.hand-controls {
+  view-transition-name: hand-controls;
+}
+.hand:has([data-spread]) .hand-controls {
+  position: sticky;
+  bottom: 1.25rem;
+  margin-top: 2rem;
+}
+.hand:has([data-spread]) .hand-spread {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  background: var(--foreground);
+  color: var(--ink);
+}
+.hand:has([data-spread]) .hand-spread:hover {
+  background: oklch(0.955 0.04 82);
+}
+
+/* The bar and the button stay above the cards while they move */
+::view-transition-group(top-bar),
+::view-transition-group(hand-controls) {
+  z-index: 100;
+}
+::view-transition-group(*) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand-cards,
+  .hand-slot,
+  .card {
+    transition: none;
+    animation: none !important;
+  }
+  .card-tilt {
+    transform: none;
+  }
+  /* The card still changes face; it cross-fades instead of turning */
+  .card-turn,
+  .card[data-flipped] .card-turn,
+  .card-back {
+    transform: none;
+    transition: none;
+  }
+  .card-face {
+    transition: opacity 180ms linear;
+  }
+  .card:not([data-flipped]) .card-back,
+  .card[data-flipped] .card-front {
+    opacity: 0;
+  }
+}
