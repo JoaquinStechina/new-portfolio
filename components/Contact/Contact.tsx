@@ -1,6 +1,5 @@
 "use client";
-import React, { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,6 +12,9 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { Whatsapp } from "@/components/Icons";
+import SuitMark from "@/components/Suits/SuitMark";
+import { createFoilSheet } from "@/components/Projects/foil";
+import "./Contact.css";
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -20,6 +22,14 @@ const Contact: React.FC = () => {
     email: "",
     message: "",
   });
+
+  const foil = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sheet = createFoilSheet();
+    sheet?.setFoil("rays", 12);
+    if (foil.current) sheet?.print(foil.current);
+    sheet?.dispose();
+  }, []);
 
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{
@@ -36,13 +46,13 @@ const Contact: React.FC = () => {
   const contactInfo = [
     {
       id: "contactInfo-1",
-      icon: <Mail className="h-4 w-4" />,
+      icon: <Mail size={24} aria-hidden="true" />,
       text: "joaquinstechina12@gmail.com",
       href: "mailto:joaquinstechina12@gmail.com",
     },
     {
       id: "contactInfo-2",
-      icon: <Whatsapp size={20} color="white" />,
+      icon: <Whatsapp width={24} height={24} color="currentColor" />,
       text: "+54 9 3482-204125",
       href: "https://wa.me/5493482204125",
     },
@@ -123,123 +133,108 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <div
+    <section
       id="contact"
-      className="flex items-center justify-center max-lg:mt-3 lg:h-screen max-lg:w-3/4 lg:w-1/2 p-4"
+      className="mx-auto grid max-w-[84rem] gap-x-16 gap-y-12 px-5 pb-24 sm:px-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center"
     >
-      <div className="w-full max-w-lg space-y-8">
-        <div className="text-center space-y-2">
-          <h1 className="text-4xl mb-2">My Contact</h1>
-          <p className="text-[var(--foreground)] opacity-70">
-            Do you have a project in mind? Let&apos;s talk.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-4">
+      <div>
+        <h2 className="text-[clamp(3rem,6.6vw,6rem)] leading-[0.92]">My Contact</h2>
+        <p className="mt-6 max-w-[24ch] text-2xl leading-snug sm:text-3xl">
+          Do you have a project in mind? Let&apos;s talk.
+        </p>
+        <ul className="mt-10 grid justify-items-start gap-2">
           {contactInfo.map((info) => (
-            <a
-              key={info.id}
-              href={info.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 border-2 rounded-2xl border-[var(--primary)] border-opacity-20 text-[var(--foreground)] hover:bg-[var(--card)] transition-colors"
-            >
-              {info.icon}
-              <span className="text-sm">{info.text}</span>
-            </a>
+            <li key={info.id} className="max-w-full">
+              <a
+                href={info.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="-ml-3 flex min-h-12 items-center gap-3 rounded-xl px-3 text-lg font-medium break-all transition-colors hover:bg-felt-raised"
+              >
+                <span className="shrink-0 text-primary">{info.icon}</span>
+                {info.text}
+              </a>
+            </li>
           ))}
+        </ul>
+      </div>
+
+      <form onSubmit={handleSubmit} className="contact-card">
+        <div ref={foil} className="contact-foil" aria-hidden="true" />
+        <div className="contact-head">
+          <h3>Your move</h3>
+          <SuitMark suit="frontend" />
+          <SuitMark suit="backend" />
+          <SuitMark suit="design" />
+        </div>
+        <div>
+          <Label htmlFor="name">Name</Label>
+          <Input
+            id="name"
+            autoComplete="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Your name here"
+            required
+            disabled={loading}
+          />
         </div>
 
-        {status.type && (
-          <div
-            className={`p-4 rounded-2xl border-2 ${
-              status.type === "success"
-                ? "bg-green-50 border-green-200 text-green-800"
-                : "bg-red-50 border-red-200 text-red-800"
-            }`}
-          >
-            <div className="flex items-center gap-3">
-              {status.type === "success" ? (
-                <CheckCircle className="h-5 w-5 flex-shrink-0" />
-              ) : (
-                <AlertCircle className="h-5 w-5 flex-shrink-0" />
-              )}
-              <p className="text-sm">{status.message}</p>
-            </div>
-          </div>
-        )}
+        <div>
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Your email@here.com"
+            required
+            disabled={loading}
+          />
+        </div>
 
-        <Card className="border-2 border-[var(--primary)] bg-[var(--card)] rounded-2xl">
-          <CardContent className="pt-6">
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="name" className="text-[var(--foreground)]">
-                  Name
-                </Label>
-                <Input
-                  id="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your name here"
-                  className="border-2 border-[var(--primary)] border-opacity-30"
-                  required
-                  disabled={loading}
-                />
-              </div>
+        <div>
+          <Label htmlFor="message">Message</Label>
+          <Textarea
+            id="message"
+            value={formData.message}
+            onChange={handleChange}
+            placeholder="How can I help you?"
+            required
+            disabled={loading}
+          />
+        </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="email" className="text-[var(--foreground)]">
-                  Email
-                </Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Your email@here.com"
-                  className="border-2 border-[var(--primary)] border-opacity-30"
-                  required
-                  disabled={loading}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="message" className="text-[var(--foreground)]">
-                  Message
-                </Label>
-                <Textarea
-                  id="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="How can I help you?"
-                  className="min-h-[100px] border-2 border-[var(--primary)] border-opacity-30"
-                  required
-                  disabled={loading}
-                />
-              </div>
-
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[var(--primary)] hover:bg-[var(--primary)] hover:opacity-80 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed transition-all"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Sending...
-                  </>
+        <div className="grid">
+          <Button type="submit" disabled={loading}>
+            {loading ? (
+              <>
+                <Loader2 className="animate-spin" aria-hidden="true" />
+                Sending...
+              </>
+            ) : (
+              <>
+                <Send aria-hidden="true" />
+                Send Message
+              </>
+            )}
+          </Button>
+          <div role="status" className="contact-status" data-type={status.type}>
+            {status.type && (
+              <p>
+                {status.type === "success" ? (
+                  <CheckCircle aria-hidden="true" />
                 ) : (
-                  <>
-                    <Send className="h-4 w-4 mr-2" />
-                    Send Message
-                  </>
+                  <AlertCircle aria-hidden="true" />
                 )}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+                {status.message}
+              </p>
+            )}
+          </div>
+        </div>
+      </form>
+    </section>
   );
 };
 
