@@ -53,7 +53,7 @@
     "company": "Universidad Tecnologica Nacional",
     "jobs": [
       {
-        "jobTitle": "College Auxiliary Professor",
+        "jobTitle": "Teaching Assistant",
         "description": "Teaching programming concepts, complementing the explanations of the lead teacher and providing personalized support to students in solving problems and practical exercises.",
         "technologies": ["JavaScript", "NodeJS"],
         "startMonth": "August",
