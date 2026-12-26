@@ -1,5 +1,32 @@
 [
   {
+    "icon": "Crosetto",
+    "company": "Crosetto Ingeniería",
+    "jobs": [
+      {
+        "jobTitle": "Fullstack Developer",
+        "description": "Lead integrations for enterprise clients from kickoff to go-live, connecting smart warehouse systems with SAP, PLCs, and WhatsApp. Built a reusable frontend and backend that adapts to each new project through a few parameters, with 2 clients live and 30+ connected devices. Deploy and maintain the software on client servers, including offline environments, and lead the Dockerization of company services.",
+        "technologies": [
+          "Node.js",
+          "Express",
+          "TypeScript",
+          "React",
+          "MySQL",
+          "Sequelize",
+          "SAP APIs",
+          "WhatsApp API",
+          "Docker",
+          "GitHub Actions",
+          "PM2"
+        ],
+        "startMonth": "March",
+        "startYear": "2026",
+        "endMonth": null,
+        "endYear": null
+      }
+    ]
+  },
+  {
     "icon": "Rocking",
     "company": "Rocking",
     "jobs": [
@@ -16,8 +43,8 @@
         ],
         "startMonth": "November",
         "startYear": "2025",
-        "endMonth": "December",
-        "endYear": "2025"
+        "endMonth": "February",
+        "endYear": "2026"
       }
     ]
   },

@@ -21,7 +21,7 @@ Visited on desktop and phone. Content is in English. Projects and experience are
 ## Capabilities and Constraints
 - Next.js 16, React 19, Tailwind 4, `motion`; deployed as a standalone Docker image on a shared VPS.
 - Sections: title, expertise, projects, experience, contact. Contact form sends through EmailJS.
-- Eleven projects and four employers are on file; three projects have private code.
+- Eleven projects and five employers are on file; three projects have private code.
 
 ## Brand Commitments
 - The site stays dark (confirmed by the owner).

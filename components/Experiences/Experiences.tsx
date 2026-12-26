@@ -1,12 +1,13 @@
 import experienceData from "./experience.json";
 import { Accordion } from "../ui/accordion";
 import ExperienceAccordionItem from "./ExperienceAccordionItem";
-import { Globant, JPSystems, Rocking, UTN } from "@/components/Icons";
+import { Crosetto, Globant, JPSystems, Rocking, UTN } from "@/components/Icons";
 import "./Experiences.css";
 
-type CompanyName = "Rocking" | "UTN" | "Globant" | "JPSystems";
+type CompanyName = "Crosetto" | "Rocking" | "UTN" | "Globant" | "JPSystems";
 
 const iconMap: Record<CompanyName, React.ComponentType> = {
+  Crosetto: Crosetto,
   Rocking: Rocking,
   UTN: UTN,
   Globant: Globant,

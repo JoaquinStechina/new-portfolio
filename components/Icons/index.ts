@@ -1,4 +1,5 @@
 export { default as Angular } from "./Angular/Angular";
+export { default as Crosetto } from "./Crosetto/Crosetto";
 export { default as CSS } from "./CSS/CSS";
 export { default as Database } from "./Database/Database";
 export { default as Docker } from "./Docker/Docker";
